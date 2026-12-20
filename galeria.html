@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Tymoteusz Baranowski">
+    <meta name="keywords" content="galeria, cuda natury, zdjęcia, przyroda">
+    <meta name="description" content="Galeria zdjęć siedmiu nowych cudów natury.">
+    <title>Galeria - 7 Cudów Natury</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body id="galeria">
+
+    <header>
+        <h1>Galeria zdjęć</h1>
+    </header>
+
+    <h2>Automatyczna galeria</h2>
+
+    <div class="slideshow-container">
+
+        <div class="mySlides fade">
+            <div class="numbertext">1 / 7</div>
+            <img src="media/amazonia.jpg" alt="Amazonia">
+            <div class="text">Amazonia (Ameryka Południowa)</div>
+        </div>
+
+        <div class="mySlides fade">
+            <div class="numbertext">2 / 7</div>
+            <img src="media/Stolowa.jpg" alt="Góra Stołowa">
+            <div class="text">Góra Stołowa (Republika Południowej Afryki)</div>
+        </div>
+
+        <div class="mySlides fade">
+            <div class="numbertext">3 / 7</div>
+            <img src="media/komodo.jpg" alt="Park Narodowy Komodo">
+            <div class="text">Park Narodowy Komodo (Indonezja)</div>
+        </div>
+
+        <div class="mySlides fade">
+            <div class="numbertext">4 / 7</div>
+            <img src="media/puertoPrincesa.jpg" alt="Podziemna rzeka Puerto Princesa">
+            <div class="text">Podziemna rzeka Puerto Princesa (Filipiny)</div>
+        </div>
+
+        <div class="mySlides fade">
+            <div class="numbertext">5 / 7</div>
+            <img src="media/iguazu.jpg" alt="Wodospady Iguazu">
+            <div class="text">Wodospady Iguazu (Argentyna i Brazylia)</div>
+        </div>
+
+        <div class="mySlides fade">
+            <div class="numbertext">6 / 7</div>
+            <img src="media/czedzu.jpg" alt="Wyspa Czedżu">
+            <div class="text">Wyspa Czedżu (Korea Południowa)</div>
+        </div>
+
+        <div class="mySlides fade">
+            <div class="numbertext">7 / 7</div>
+            <img src="media/HaLong.jpg" alt="Zatoka Ha Long">
+            <div class="text">Zatoka Ha Long (Wietnam)</div>
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <a href="index.html" id="powrot">
+        <h2>Powrót do strony głównej</h2>
+    </a>
+
+    <script>
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+
+            slideIndex++;
+
+            if (slideIndex > slides.length) {
+                slideIndex = 1;
+            }
+
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+
+            slides[slideIndex - 1].style.display = "block";
+            dots[slideIndex - 1].className += " active";
+
+            setTimeout(showSlides, 5000);
+        }
+    </script>
+
+</body>
+</html>
